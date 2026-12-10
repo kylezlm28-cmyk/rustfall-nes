@@ -43,18 +43,23 @@ Install and run Rustfall for me, following these steps in order:
    download only rustfall.exe and rustfall.exe.sha256.
 3. Verify the SHA-256 of rustfall.exe against rustfall.exe.sha256. If it does
    not match, stop and tell me; do not run anything.
-4. Create a folder for the game (for example %USERPROFILE%\Games\Rustfall) and
-   put rustfall.exe in it. Work only inside that folder.
-5. Ask me for the path of the ROM file I legally own (dumped from my own
-   cartridge). Never search for, download or suggest where to obtain a ROM.
-   Wait for my answer.
-6. Use that file as I indicate: copy it next to rustfall.exe (a single .nes
-   file in that folder is picked up automatically), or run the exe with its
-   path as an argument.
-7. Run the game and report what you saw: whether a window opened, whether an
-   error appeared, and anything unexpected.
-8. Ask me before anything outside the game's folder: no admin rights, no
-   system changes, no extra software.
+4. Create a folder for the game (for example %USERPROFILE%\Games\Rustfall),
+   put rustfall.exe in it, and optionally create a desktop shortcut to the
+   exe. Work only inside that folder, apart from the optional shortcut.
+5. Do not ask me for a ROM file, and do not look for one: never search for,
+   download or suggest where to obtain a ROM, and do not touch any ROM file
+   I may have elsewhere on this machine.
+6. When the install is finished, tell me in plain words:
+   - the exact full path of the game's folder;
+   - that I should put a ROM file I legally own (dumped from my own
+     cartridge) into that folder, next to rustfall.exe — any single .nes
+     file name works, the program picks it up automatically;
+   - what happens without it: the game still opens with basic graphics, but
+     with no sound, demo or high scores;
+   - how to start the game: double-click rustfall.exe (or the shortcut), or
+     run it with the path of a ROM file stored elsewhere as an argument.
+7. Ask me before anything else outside the game's folder: no admin rights,
+   no system changes, no extra software.
 ```
 
 ## Requirements
