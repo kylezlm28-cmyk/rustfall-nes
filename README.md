@@ -29,6 +29,39 @@ legally own, dumped from your own cartridge: pass its path as an argument, or
 place it next to the exe — if exactly one `.nes` file is in that folder, the
 program uses it (see "How to run").
 
+## Install with your AI agent
+
+Prefer not to do the steps above by hand? This prompt does the install for you
+and stops at anything you should decide — read it first, then paste it to your
+own AI agent:
+
+```text
+Install and run Rustfall for me, following these steps in order:
+
+1. Confirm this machine runs Windows. If it does not, stop and tell me.
+2. From the latest release of https://github.com/kylezlm28-cmyk/rustfall-nes ,
+   download only rustfall.exe and rustfall.exe.sha256.
+3. Verify the SHA-256 of rustfall.exe against rustfall.exe.sha256. If it does
+   not match, stop and tell me; do not run anything.
+4. Create a folder for the game (for example %USERPROFILE%\Games\Rustfall),
+   put rustfall.exe in it, and optionally create a desktop shortcut to the
+   exe. Work only inside that folder, apart from the optional shortcut.
+5. Do not ask me for a ROM file, and do not look for one: never search for,
+   download or suggest where to obtain a ROM, and do not touch any ROM file
+   I may have elsewhere on this machine.
+6. When the install is finished, tell me in plain words:
+   - the exact full path of the game's folder;
+   - that I should put a ROM file I legally own (dumped from my own
+     cartridge) into that folder, next to rustfall.exe — any single .nes
+     file name works, the program picks it up automatically;
+   - what happens without it: the game still opens with basic graphics, but
+     with no sound, demo or high scores;
+   - how to start the game: double-click rustfall.exe (or the shortcut), or
+     run it with the path of a ROM file stored elsewhere as an argument.
+7. Ask me before anything else outside the game's folder: no admin rights,
+   no system changes, no extra software.
+```
+
 ## Requirements
 
 - Windows (the interface uses the Windows API).
