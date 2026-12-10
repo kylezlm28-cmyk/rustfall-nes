@@ -1,0 +1,52 @@
+name: release
+
+# Manual by tag only: pushing a v* tag builds the exe and opens a DRAFT
+# release. Publishing it (or tagging at all) is a maintainer decision.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: build
+        run: cargo build --locked --release
+      - name: package exe and SHA-256
+        shell: pwsh
+        run: |
+          Copy-Item target/release/play.exe rustfall.exe
+          $hash = (Get-FileHash rustfall.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  rustfall.exe" | Set-Content -Encoding ascii rustfall.exe.sha256
+          Get-Content rustfall.exe.sha256
+      - name: draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME `
+            --draft `
+            --verify-tag `
+            --title $env:GITHUB_REF_NAME `
+            --notes "Rustfall $env:GITHUB_REF_NAME. Needs a ROM file you legally own, dumped from your own cartridge (not included); verify rustfall.exe with rustfall.exe.sha256." `
+            rustfall.exe rustfall.exe.sha256

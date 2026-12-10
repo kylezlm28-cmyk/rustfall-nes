@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement to the port
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    attributes:
+      label: Request
+      description: What you would like and which screen or control it touches.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Why
+      description: What it buys compared with the current behavior (original game or port comfort feature).
+    validations:
+      required: false

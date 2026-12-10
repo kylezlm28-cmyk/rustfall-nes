@@ -1,0 +1,7 @@
+/target
+
+# ROM and derived files: protected by copyright
+*.nes
+/analysis/prg.bin
+/analysis/decompiled/
+/analysis/decompile-all.json

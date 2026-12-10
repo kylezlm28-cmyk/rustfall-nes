@@ -1,0 +1,20 @@
+# cargo deny check advisories bans licenses sources
+# The project has no dependencies today; keep this file minimal and extend the
+# license allowlist only when a dependency is added.
+[advisories]
+
+[licenses]
+allow = []
+confidence-threshold = 0.8
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

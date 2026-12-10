@@ -1,0 +1,11 @@
+[package]
+name = "rustfall"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of NES Tetris (A-Type and B-Type), played with your own ROM"
+repository = "https://github.com/kylezlm28-cmyk/Rustfall"
+license = "MIT"
+readme = "README.md"
+publish = false
+
+[dependencies]

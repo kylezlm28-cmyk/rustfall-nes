@@ -1,0 +1,11 @@
+# Install: lefthook install
+# gitleaks runs on commit and cargo test on push. fmt and clippy block in CI.
+pre-commit:
+  commands:
+    gitleaks:
+      run: gitleaks git --staged --redact --no-banner
+
+pre-push:
+  commands:
+    test:
+      run: cargo test --locked

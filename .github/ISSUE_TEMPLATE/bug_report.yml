@@ -1,0 +1,25 @@
+name: Bug report
+description: Something behaves differently from the original game or from what the README says
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: The screen or situation, what you pressed, and what you expected.
+      placeholder: "On the B-Type level screen, pressing X ..."
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Setup
+      description: "ROM present or not, Windows version, keyboard or gamepad."
+      placeholder: "With the ROM, Windows 11, keyboard."
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Anything else
+      placeholder: Optional context.
+    validations:
+      required: false
