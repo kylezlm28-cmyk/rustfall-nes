@@ -34,6 +34,15 @@ fn single_nes_file(dirs: &[PathBuf]) -> Option<PathBuf> {
     }
 }
 
+/// ROM files to try, in order: the explicit path alone if given, else the
+/// single `.nes` file in `dirs` (if there is exactly one).
+fn rom_candidates(explicit: Option<PathBuf>, dirs: &[PathBuf]) -> Vec<PathBuf> {
+    match explicit {
+        Some(path) => vec![path],
+        None => single_nes_file(dirs).into_iter().collect(),
+    }
+}
+
 fn same_file(a: &Path, b: &Path) -> bool {
     match (a.canonicalize(), b.canonicalize()) {
         (Ok(x), Ok(y)) => x == y,
@@ -107,8 +116,9 @@ impl Assets {
 
     /// Looks for the ROM at the given path, or at the single `.nes` file in
     /// the current folder or next to the executable (no fixed file name).
+    /// A given path is used as-is: no fallback to the auto-picked file, so a
+    /// mistyped path can never silently load a different ROM.
     pub fn find(explicit: Option<PathBuf>) -> Option<Assets> {
-        let mut candidates: Vec<PathBuf> = explicit.into_iter().collect();
         let mut dirs = Vec::new();
         if let Ok(cwd) = std::env::current_dir() {
             dirs.push(cwd);
@@ -121,10 +131,7 @@ impl Assets {
                 }
             }
         }
-        if let Some(path) = single_nes_file(&dirs) {
-            candidates.push(path);
-        }
-        candidates
+        rom_candidates(explicit, &dirs)
             .iter()
             .find_map(|path| Assets::from_bytes(&std::fs::read(path).ok()?))
     }
@@ -346,6 +353,24 @@ mod tests {
         // None at all.
         let dir = temp_dir("none");
         assert_eq!(single_nes_file(std::slice::from_ref(&dir)), None);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn explicit_path_never_falls_back_to_the_auto_picked_file() {
+        let dir = temp_dir("explicit");
+        std::fs::write(dir.join("other.nes"), b"x").unwrap();
+        let given = dir.join("typo.nes");
+        // Even with a single .nes around, only the given path is a candidate.
+        assert_eq!(
+            rom_candidates(Some(given.clone()), std::slice::from_ref(&dir)),
+            vec![given]
+        );
+        // Without a path, the single .nes file is the only candidate.
+        assert_eq!(
+            rom_candidates(None, std::slice::from_ref(&dir)),
+            vec![dir.join("other.nes")]
+        );
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
